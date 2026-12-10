@@ -113,6 +113,13 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .aut .go{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.75;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;transition:opacity .3s}
 .aut a:hover img,.aut a:focus-visible img{transform:scale(1.04)}
 .aut a:hover .go,.aut a:focus-visible .go{opacity:1}
+.aut .novo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;padding:24px 18px;border:1px dashed rgba(255,255,255,.28);background:radial-gradient(circle at 50% 40%,#1c1c1c,#0a0a0a 70%)}
+.aut .novo svg{width:min(46%,120px);height:auto;margin-bottom:18px;transition:transform 1.2s ease}
+.aut .novo .num{font-size:22px}
+.aut .novo h3{margin:6px 0 10px;font-size:clamp(15px,1.5vw,19px);letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.aut .novo p{margin:0 0 16px;color:var(--mut);font-size:13px;line-height:1.5;max-width:24ch}
+.aut .novo:hover svg,.aut .novo:focus-visible svg{transform:rotate(30deg)}
+@media(max-width:600px){.aut .novo{padding:14px 10px}.aut .novo svg{width:40%;margin-bottom:8px}.aut .novo p{font-size:12px;margin-bottom:10px}.aut .novo h3{letter-spacing:.14em}}
 .aut-lead{color:var(--mut);max-width:56ch;margin:16px auto 0}
 @media(max-width:900px){.aut{--c:3}}
 @media(max-width:600px){.aut{--c:2}.aut .num{font-size:16px}.aut .go{font-size:9px;letter-spacing:.14em}}
@@ -282,7 +289,13 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
   document.getElementById("aut").innerHTML = AUTORAIS.map(a => {
     const link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá, GITANO! Vi no site o projeto autoral Nº " + a.n + " e quero tatuar.");
     return `<a href="${link}" target="_blank" rel="noopener" aria-label="Quero o projeto autoral Nº ${esc(a.n)}"><img src="${esc(a.src)}" alt="${esc(a.alt)}" loading="lazy" style="object-position:${a.pos || "center 30%"}"><span class="cap"><span class="num">Nº ${esc(a.n)}</span><span class="go">Quero este</span></span></a>`;
-  }).join("");
+  }).join("") + (() => {
+    // Último card: projeto novo, sob medida
+    const link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá, GITANO! Nenhum autoral disponível é o meu. Quero um projeto novo, só meu.");
+    const dots = Array.from({length:48}, (_, i) => { const t = i/48*Math.PI*2, r = 40 + (i%2)*4; return `<circle cx="${(50+Math.cos(t)*r).toFixed(2)}" cy="${(50+Math.sin(t)*r).toFixed(2)}" r="${i%2 ? .8 : 1.3}" fill="#fff"/>`; }).join("");
+    const arc = `<path d="M30 70 C 30 40, 70 60, 70 30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M38 74 C 40 52, 62 62, 64 40" fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".6"/>`;
+    return `<a class="novo" href="${link}" target="_blank" rel="noopener" aria-label="Pedir um projeto autoral novo"><svg viewBox="0 0 100 100" aria-hidden="true">${dots}${arc}</svg><span class="num">Nº ?</span><h3>O seu</h3><p>Nenhum desses é o seu? Eu crio um projeto do zero, só pra você.</p><span class="go">Pedir projeto</span></a>`;
+  })();
 
   // Ícones pontilhados das três colunas
   const ring = (n, r, rad, cx=50, cy=50) => Array.from({length:n}, (_, i) => { const a = i/n*Math.PI*2; return `<circle cx="${(cx+Math.cos(a)*r).toFixed(2)}" cy="${(cy+Math.sin(a)*r).toFixed(2)}" r="${rad}" fill="#fff"/>`; }).join("");

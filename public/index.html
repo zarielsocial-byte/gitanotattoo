@@ -144,19 +144,21 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .filt button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font:700 12px 'Roboto Slab',serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
 .filt button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:8px}
 .filt button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.mos{display:flex;gap:14px;padding:0 max(5vw,18px);align-items:flex-start;margin:44px auto 0;max-width:980px;box-sizing:content-box}
-.mos .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
-.mos .col:nth-child(even){margin-top:clamp(30px,4vw,60px)}
+.mos{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,18px);margin:44px 0 0 calc(50% - 50vw);width:100vw;padding:0 max(5vw,18px) clamp(30px,3.5vw,50px);box-sizing:border-box;overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mos::-webkit-scrollbar{display:none}
+.mos.drag{cursor:grabbing}
+.mos .tile{flex:0 0 auto;width:auto;height:clamp(210px,24vw,320px)}
+.mos .tile:nth-child(even){margin-top:clamp(30px,3.5vw,50px)}
 .trab-lead{color:var(--mut);max-width:52ch;margin:16px auto 0}
 .tile{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;position:relative;background:#1b1b1b;overflow:hidden}
 .tile:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.tile img,.tile svg{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.tile img,.tile svg{display:block;width:auto;height:100%;object-fit:cover;filter:grayscale(1)}
 .tile img{transition:transform .6s ease}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.03)}
 .ph path,.ph ellipse,.ph circle{fill:none;stroke:#e8e8e8;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ph text{fill:#e8e8e8;font-family:'Mrs Saint Delafield',cursive}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
-@media(max-width:600px){.mos{gap:8px;padding:0 12%}.mos .col{gap:8px}.mos .col:nth-child(even){margin-top:28px}}
+@media(max-width:600px){.mos .tile{height:200px}}
 </style>
 <section class="band grain" id="trabalhos">
   <div class="center">
@@ -292,14 +294,15 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
     return `<a class="novo" href="${link}" target="_blank" rel="noopener" aria-label="Pedir um projeto autoral novo"><svg viewBox="0 0 100 100" aria-hidden="true">${dots}${arc}</svg><span class="num">Nº ?</span><h3>O seu</h3><p>Nenhum desses é o seu? Eu crio um projeto do zero, só pra você.</p><span class="go">Pedir projeto</span></a>`;
   })();
 
-  // Faixa dos autorais: anda sozinha devagar, em loop; para quando a pessoa passa o mouse, toca ou arrasta
-  (() => {
-    const fita = document.getElementById("aut");
-    fita.innerHTML += fita.innerHTML.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+  // Faixas infinitas (autorais e já executados): andam sozinhas devagar, em loop;
+  // param quando a pessoa passa o mouse, toca ou arrasta. VEL = pixels por quadro.
+  function fitaInfinita(fita, copias, dir, VEL){
+    const um = fita.innerHTML, n = fita.children.length;
+    const clone = um.replace(/<(a|button) /g, '<$1 aria-hidden="true" tabindex="-1" ');
+    fita.innerHTML = um + clone.repeat(copias - 1);
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const VEL = 0.45; // pixels por quadro; aumente para andar mais rápido
     let parado = false, ate = 0, pos = 0, ini = null;
-    const periodo = () => { const n = AUTORAIS.length + 1, c = fita.children; return c[n].offsetLeft - c[0].offsetLeft; };
+    const periodo = () => { const c = fita.children; return c[n].offsetLeft - c[0].offsetLeft; };
     const pausa = ms => { ate = performance.now() + ms; };
     fita.addEventListener("mouseenter", () => parado = true);
     fita.addEventListener("mouseleave", () => { parado = false; pausa(600); });
@@ -307,21 +310,21 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
     fita.addEventListener("wheel", () => pausa(3000), {passive:true});
     fita.addEventListener("focusin", () => parado = true);
     fita.addEventListener("focusout", () => parado = false);
-    // arrastar com o mouse no computador
-    fita.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; ini = {x:e.clientX, s:fita.scrollLeft, m:false}; });
-    addEventListener("pointermove", e => { if (!ini) return; const d = e.clientX - ini.x; if (Math.abs(d) > 5) { ini.m = true; fita.classList.add("drag"); } fita.scrollLeft = ini.s - d; });
+    fita.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; ini = {x:e.clientX, s:fita.scrollLeft}; });
+    addEventListener("pointermove", e => { if (!ini) return; const d = e.clientX - ini.x; if (Math.abs(d) > 5) fita.classList.add("drag"); fita.scrollLeft = ini.s - d; });
     addEventListener("pointerup", () => { if (!ini) return; setTimeout(() => fita.classList.remove("drag")); ini = null; pausa(2500); });
     fita.addEventListener("dragstart", e => e.preventDefault());
     const passo = t => {
       const p = periodo();
-      let x = (!calmo && !parado && !ini && t > ate) ? pos + VEL : fita.scrollLeft;
+      let x = (!calmo && !parado && !ini && t > ate) ? pos + VEL * dir : fita.scrollLeft;
       if (!calmo && p > 0) { if (x >= p * 1.5) x -= p; else if (x < p * 0.5) x += p; }
       if (x !== fita.scrollLeft) fita.scrollLeft = x;
       pos = x;
       requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);
-  })();
+  }
+  fitaInfinita(document.getElementById("aut"), 3, 1, 0.45);
 
   // Ícones pontilhados das três colunas
   const ring = (n, r, rad, cx=50, cy=50) => Array.from({length:n}, (_, i) => { const a = i/n*Math.PI*2; return `<circle cx="${(cx+Math.cos(a)*r).toFixed(2)}" cy="${(cy+Math.sin(a)*r).toFixed(2)}" r="${rad}" fill="#fff"/>`; }).join("");
@@ -347,15 +350,9 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
     : `<svg class="ph" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Imagem provisória, estilo ${esc(f.estilo)}"${big ? ' style="width:min(100%,520px);height:auto"' : ""}>${MOTIVOS[f.m] || ""}</svg>`;
 
   const mos = document.getElementById("mos");
-  let lista = FOTOS, atual = 0, ncols = 0;
-  function render(){
-    const n = matchMedia("(max-width:600px)").matches ? 2 : Math.min(4, FOTOS.length);
-    if (n === ncols) return; ncols = n;
-    const cols = Array.from({length:n}, () => []);
-    FOTOS.forEach((f, i) => cols[i % n].push(`<button class="tile" data-i="${i}" aria-label="Ampliar trabalho ${i+1}">${media(f)}</button>`));
-    mos.innerHTML = cols.map(c => `<div class="col">${c.join("")}</div>`).join("");
-  }
-  addEventListener("resize", render);
+  let lista = FOTOS, atual = 0;
+  mos.innerHTML = FOTOS.map((f, i) => `<button class="tile" data-i="${i}" aria-label="Ampliar trabalho ${i+1}">${media(f).replace(' loading="lazy"', "")}</button>`).join("");
+  fitaInfinita(mos, 5, -1, 0.35);
 
   const lb = document.getElementById("lb"), fr = document.getElementById("fr"), lbc = document.getElementById("lbc");
   function mostrar(i){
@@ -365,7 +362,7 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
     lbc.textContent = (atual + 1) + " / " + lista.length;
   }
   mos.addEventListener("click", e => {
-    const t = e.target.closest(".tile"); if (!t) return;
+    const t = e.target.closest(".tile"); if (!t || mos.classList.contains("drag")) return;
     mostrar(+t.dataset.i);
     if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
   });
@@ -376,7 +373,6 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
   lb.addEventListener("click", e => { if (e.target === lb) fechar(); });
   lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") mostrar(atual - 1); if (e.key === "ArrowRight") mostrar(atual + 1); });
 
-  render();
 }
 </script>
 </body>

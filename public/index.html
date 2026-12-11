@@ -24,6 +24,7 @@
    LAYOUT: topo cheio, três colunas de estilos, vitrine em mosaico, sobre, como marcar, rodapé */
 :root{color-scheme:dark;--bg:#111;--deep:#0a0a0a;--line:#262626;--ink:#fff;--mut:#8f8f8f}
 *{box-sizing:border-box;min-width:0}
+.t-es,.t-en{display:none}html[lang=es] .t-pt,html[lang=en] .t-pt{display:none}html[lang=es] .t-es,html[lang=en] .t-en{display:inline}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Roboto,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Roboto Slab',Georgia,serif;font-weight:700;text-transform:uppercase;margin:0;line-height:1.05;text-wrap:balance}
@@ -58,11 +59,17 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .mark{display:grid;place-items:center;width:62px;height:62px;border:1px solid #fff;text-decoration:none;font:700 9px/1.25 'Roboto Slab',serif;letter-spacing:.2em;text-align:center;padding:6px;background:rgba(0,0,0,.35)}
 .mark b{display:block;width:100%;border:1px solid rgba(255,255,255,.5);padding:5px 0}
 .ig{display:none}
+.r{display:flex;align-items:center;gap:30px}
+.lang{display:flex;align-items:center;gap:2px;font:700 11px 'Roboto Slab',serif;letter-spacing:.18em}
+.lang button{all:unset;cursor:pointer;padding:10px 6px;color:#8f8f8f}
+.lang button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lang i{color:#555;font-style:normal}
 .hc{align-self:center;text-align:center;padding:0 max(5vw,18px) 80px}
 .hc .kick{font-size:clamp(17px,2vw,21px)}
 .name{font-size:clamp(58px,12vw,128px);letter-spacing:.16em;margin-right:-.16em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .hc p.lead{max-width:52ch;margin:18px auto 34px;color:#e6e6e6;font-size:17px}
-@media(max-width:760px){.top{grid-template-columns:auto 1fr;padding:18px}.top nav{display:none}.ig{display:inline-flex;justify-self:end;width:46px;height:46px;align-items:center;justify-content:center}.hc{padding-bottom:56px}}
+@media(max-width:760px){.top{grid-template-columns:auto 1fr;padding:18px}.top nav{display:none}.r{justify-self:end;gap:6px}.ig{display:inline-flex;width:46px;height:46px;align-items:center;justify-content:center}.hc{padding-bottom:56px}}
 </style>
 <header class="hero grain" id="topo">
   <div class="bg" id="herobg">
@@ -75,16 +82,19 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
     </svg>
   </div>
   <div class="top">
-    <nav class="l"><a href="#autorais">Autorais</a><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a></nav>
-    <a class="mark" href="#topo" aria-label="GITANO, início"><b>GITANO<br>TATTOO</b></a>
-    <nav><a href="#marcar">Como marcar</a><a href="https://www.instagram.com/gitano_pelo_santacatarina/" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav class="l"><a href="#autorais" data-es="Diseños" data-en="Designs">Autorais</a><a href="#trabalhos" data-es="Trabajos" data-en="Work">Trabalhos</a><a href="#sobre" data-es="Sobre mí" data-en="About">Sobre</a></nav>
+    <a class="mark" href="#topo" aria-label="GITANO, início" data-es-aria-label="GITANO, inicio" data-en-aria-label="GITANO, home"><b>GITANO<br>TATTOO</b></a>
+    <div class="r">
+    <nav><a href="#marcar" data-es="Cómo agendar" data-en="Booking">Como marcar</a><a href="https://www.instagram.com/gitano_pelo_santacatarina/" target="_blank" rel="noopener">Instagram</a></nav>
     <a class="ig" href="https://www.instagram.com/gitano_pelo_santacatarina/" target="_blank" rel="noopener" aria-label="Instagram @gitano_pelo_santacatarina"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+      <div class="lang" role="group" aria-label="Idioma"><button data-l="pt" aria-pressed="true">PT</button><i>/</i><button data-l="es" aria-pressed="false">ES</button><i>/</i><button data-l="en" aria-pressed="false">EN</button></div>
+    </div>
   </div>
   <div class="hc">
-    <p class="kick">Tatuagem autoral · Florianópolis</p>
+    <p class="kick" data-es="Tatuaje de autor · Florianópolis" data-en="Original tattoo · Florianópolis">Tatuagem autoral · Florianópolis</p>
     <h1 class="name">GITANO</h1>
-    <p class="lead">Pra quem não quer o mesmo desenho que todo mundo. Cada projeto é criado pelo GITANO, pensado pro corpo e tatuado uma única vez.</p>
-    <a class="btn" href="#autorais">Ver os autorais</a>
+    <p class="lead" data-es="Para quien no quiere el mismo diseño que todos. Cada proyecto lo crea GITANO, pensado para el cuerpo y tatuado una sola vez." data-en="For those who don&#x27;t want the same design as everyone else. Every piece is created by GITANO, designed for the body and tattooed only once.">Pra quem não quer o mesmo desenho que todo mundo. Cada projeto é criado pelo GITANO, pensado pro corpo e tatuado uma única vez.</p>
+    <a class="btn" href="#autorais" data-es="Ver los diseños" data-en="See the designs">Ver os autorais</a>
   </div>
 </header>
 
@@ -97,9 +107,9 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 </style>
 <section class="band" id="estilos">
   <div class="in cols">
-    <div><svg class="icon" id="i1" viewBox="0 0 100 100" aria-hidden="true"></svg><h3>Autoral</h3><p>Todo projeto autoral nasce do traço do GITANO, desenhado do zero.</p></div>
-    <div><svg class="icon" id="i2" viewBox="0 0 100 100" aria-hidden="true"></svg><h3>Feito pro corpo</h3><p>As linhas seguem ombro, costas, pescoço e braço. O desenho se adapta a você.</p></div>
-    <div><svg class="icon" id="i3" viewBox="0 0 100 100" aria-hidden="true"></svg><h3>Peça única</h3><p>Cada projeto é tatuado uma única vez. Depois que alguém leva, ele sai do site.</p></div>
+    <div><svg class="icon" id="i1" viewBox="0 0 100 100" aria-hidden="true"></svg><h3 data-es="De autor" data-en="Original">Autoral</h3><p data-es="Cada proyecto de autor nace del trazo de GITANO, dibujado desde cero." data-en="Every original piece comes from GITANO&#x27;s own hand, drawn from scratch.">Todo projeto autoral nasce do traço do GITANO, desenhado do zero.</p></div>
+    <div><svg class="icon" id="i2" viewBox="0 0 100 100" aria-hidden="true"></svg><h3 data-es="Hecho para el cuerpo" data-en="Made for the body">Feito pro corpo</h3><p data-es="Las líneas siguen hombro, espalda, cuello y brazo. El diseño se adapta a ti." data-en="The lines follow shoulder, back, neck and arm. The design adapts to you.">As linhas seguem ombro, costas, pescoço e braço. O desenho se adapta a você.</p></div>
+    <div><svg class="icon" id="i3" viewBox="0 0 100 100" aria-hidden="true"></svg><h3 data-es="Pieza única" data-en="One of a kind">Peça única</h3><p data-es="Cada proyecto se tatúa una sola vez. Cuando alguien lo elige, sale del sitio." data-en="Each piece is tattooed only once. When someone takes it, it leaves the site.">Cada projeto é tatuado uma única vez. Depois que alguém leva, ele sai do site.</p></div>
   </div>
 </section>
 
@@ -129,9 +139,9 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 <section class="band grain" id="autorais">
   <div class="in">
     <div class="center">
-      <p class="kick">Desenhos exclusivos</p>
-      <h2>Autorais disponíveis</h2>
-      <p class="aut-lead">Cada desenho existe uma vez só. Quando alguém tatua, ele sai daqui e não volta. Viu o seu? Chame no WhatsApp.</p>
+      <p class="kick" data-es="Diseños exclusivos" data-en="Exclusive designs">Desenhos exclusivos</p>
+      <h2 data-es="Diseños disponibles" data-en="Available designs">Autorais disponíveis</h2>
+      <p class="aut-lead" data-es="Cada diseño existe una sola vez. Cuando alguien lo tatúa, sale de aquí y no vuelve. ¿Viste el tuyo? Escríbeme por WhatsApp." data-en="Each design exists only once. When someone gets it, it leaves this page for good. Found yours? Message me on WhatsApp.">Cada desenho existe uma vez só. Quando alguém tatua, ele sai daqui e não volta. Viu o seu? Chame no WhatsApp.</p>
     </div>
     <div class="aut" id="aut"></div>
   </div>
@@ -162,9 +172,9 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 </style>
 <section class="band grain" id="trabalhos">
   <div class="center">
-    <p class="kick">Na pele</p>
-    <h2>Já executados</h2>
-    <p class="trab-lead">15 anos de técnica, do realismo ao traço fino. É essa mão que executa cada autoral.</p>
+    <p class="kick" data-es="En la piel" data-en="On skin">Na pele</p>
+    <h2 data-es="Trabajos realizados" data-en="Past work">Já executados</h2>
+    <p class="trab-lead" data-es="15 años de técnica, del realismo al trazo fino. Es esta mano la que ejecuta cada diseño de autor." data-en="15 years of technique, from realism to fine line. This is the hand behind every original design.">15 anos de técnica, do realismo ao traço fino. É essa mão que executa cada autoral.</p>
   </div>
   <div class="mos" id="mos"></div>
 </section>
@@ -183,12 +193,12 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
   <div class="in">
     <div class="pic" id="retrato"><span>Foto do GITANO</span></div>
     <div>
-      <p class="kick">Sobre o artista</p>
-      <h2>A diferença está nos detalhes</h2>
-      <p>Tatuo há 15 anos e já passei por quase tudo, do realismo ao traço fino. Hoje meu foco é o autoral: linhas e formas que eu desenho pensando no movimento do corpo.</p>
-      <p>Não repito projeto. Quem tatua um autoral meu leva uma peça que mais ninguém vai ter. Se nenhum dos disponíveis é o seu, a gente cria um do zero.</p>
+      <p class="kick" data-es="Sobre el artista" data-en="About the artist">Sobre o artista</p>
+      <h2 data-es="La diferencia está en los detalles" data-en="The difference is in the details">A diferença está nos detalhes</h2>
+      <p data-es="Tatúo hace 15 años y ya pasé por casi todo, del realismo al trazo fino. Hoy mi foco es el trabajo de autor: líneas y formas que dibujo pensando en el movimiento del cuerpo." data-en="I&#x27;ve been tattooing for 15 years and have done almost everything, from realism to fine line. Today my focus is original work: lines and shapes I draw around the way the body moves.">Tatuo há 15 anos e já passei por quase tudo, do realismo ao traço fino. Hoje meu foco é o autoral: linhas e formas que eu desenho pensando no movimento do corpo.</p>
+      <p data-es="No repito proyectos. Quien se tatúa un diseño mío lleva una pieza que nadie más va a tener. Si ninguno de los disponibles es el tuyo, creamos uno desde cero." data-en="I don&#x27;t repeat designs. Whoever gets one of my originals carries a piece no one else will have. If none of the available ones is yours, we create one from scratch.">Não repito projeto. Quem tatua um autoral meu leva uma peça que mais ninguém vai ter. Se nenhum dos disponíveis é o seu, a gente cria um do zero.</p>
       <div class="sig" aria-hidden="true">Gitano</div>
-      <p class="note">Texto provisório, vai ser ajustado com as palavras do GITANO.</p>
+      <p class="note" data-es="Texto provisorio, se ajustará con las palabras de GITANO." data-en="Placeholder text, to be adjusted with GITANO&#x27;s own words.">Texto provisório, vai ser ajustado com as palavras do GITANO.</p>
     </div>
   </div>
 </section>
@@ -202,14 +212,14 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;str
 </style>
 <section class="band grain center" id="marcar">
   <div class="in">
-    <p class="kick">Do seu jeito</p>
-    <h2>Como marcar</h2>
+    <p class="kick" data-es="A tu manera" data-en="Your way">Do seu jeito</p>
+    <h2 data-es="Cómo agendar" data-en="Booking">Como marcar</h2>
     <ol class="steps">
-      <li><span class="n" aria-hidden="true">i</span><h3>Escolha</h3><p>Escolha um autoral disponível ou peça um projeto novo, só seu.</p></li>
-      <li><span class="n" aria-hidden="true">ii</span><h3>Adaptação</h3><p>O desenho é ajustado ao seu corpo, e o valor vem pelo WhatsApp.</p></li>
-      <li><span class="n" aria-hidden="true">iii</span><h3>O dia</h3><p>Escolhemos juntos a data que funciona pra você.</p></li>
+      <li><span class="n" aria-hidden="true">i</span><h3 data-es="Elige" data-en="Choose">Escolha</h3><p data-es="Elige un diseño disponible o pide un proyecto nuevo, solo tuyo." data-en="Pick an available design or ask for a new one, just for you.">Escolha um autoral disponível ou peça um projeto novo, só seu.</p></li>
+      <li><span class="n" aria-hidden="true">ii</span><h3 data-es="Adaptación" data-en="Fitting">Adaptação</h3><p data-es="El diseño se ajusta a tu cuerpo y el precio te lo paso por WhatsApp." data-en="The design is adjusted to your body, and I send you the price on WhatsApp.">O desenho é ajustado ao seu corpo, e o valor vem pelo WhatsApp.</p></li>
+      <li><span class="n" aria-hidden="true">iii</span><h3 data-es="El día" data-en="The day">O dia</h3><p data-es="Elegimos juntos la fecha que mejor te quede." data-en="We pick a date that works for you.">Escolhemos juntos a data que funciona pra você.</p></li>
     </ol>
-    <a class="btn" data-wa href="#marcar">Pedir orçamento no WhatsApp</a>
+    <a class="btn" data-wa href="#marcar" data-es="Pedir presupuesto por WhatsApp" data-en="Get a quote on WhatsApp">Pedir orçamento no WhatsApp</a>
   </div>
 </section>
 
@@ -223,12 +233,12 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
 </style>
 <footer>
   <div class="in">
-    <a class="mark" href="#topo" aria-label="GITANO, início"><b>GITANO<br>TATTOO</b></a>
-    <span>Florianópolis, SC · Atendimento com hora marcada</span>
+    <a class="mark" href="#topo" aria-label="GITANO, início" data-es-aria-label="GITANO, inicio" data-en-aria-label="GITANO, home"><b>GITANO<br>TATTOO</b></a>
+    <span data-es="Florianópolis, SC · Atención con cita previa" data-en="Florianópolis, SC · By appointment only">Florianópolis, SC · Atendimento com hora marcada</span>
     <nav><a data-wa href="#marcar">WhatsApp</a><a href="https://www.instagram.com/gitano_pelo_santacatarina/" target="_blank" rel="noopener">@gitano_pelo_santacatarina</a></nav>
   </div>
 </footer>
-<a class="fab" data-wa href="#marcar" aria-label="Chamar no WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
+<a class="fab" data-wa href="#marcar" aria-label="Chamar no WhatsApp" data-es-aria-label="Escribir por WhatsApp" data-en-aria-label="Message on WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
 
 <style>
 #lb{border:0;padding:0;background:transparent;width:min(94vw,820px);max-width:none;max-height:none;color:#fff;overflow:visible}
@@ -240,13 +250,13 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
 .lbbtn{width:48px;height:48px;border:1px solid #555;background:#000;color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
 .lbx{position:absolute;top:-58px;right:0}
 </style>
-<dialog id="lb" aria-label="Trabalho ampliado">
-  <button class="lbbtn lbx" id="lbx" aria-label="Fechar">×</button>
+<dialog id="lb" aria-label="Trabalho ampliado" data-es-aria-label="Trabajo ampliado" data-en-aria-label="Enlarged work">
+  <button class="lbbtn lbx" id="lbx" aria-label="Fechar" data-es-aria-label="Cerrar" data-en-aria-label="Close">×</button>
   <div class="fr" id="fr"></div>
   <div class="lbbar">
-    <button class="lbbtn" id="lbp" aria-label="Anterior">‹</button>
+    <button class="lbbtn" id="lbp" aria-label="Anterior" data-es-aria-label="Anterior" data-en-aria-label="Previous">‹</button>
     <span id="lbc"></span>
-    <button class="lbbtn" id="lbn" aria-label="Próximo">›</button>
+    <button class="lbbtn" id="lbn" aria-label="Próximo" data-es-aria-label="Siguiente" data-en-aria-label="Next">›</button>
   </div>
 </dialog>
 
@@ -255,21 +265,27 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
   // ===== CONFIGURAÇÃO =====
   // Número do GITANO: DDI + DDD + número, só dígitos. TROCAR antes de publicar.
   const WHATSAPP = "5545988157337";
-  const MENSAGEM = "Olá, GITANO! Vi seu site e quero fazer uma tatuagem.";
+  // Mensagens do WhatsApp em cada idioma ({n} = número do autoral)
+  const MSG = {
+    pt: {geral:"Olá, GITANO! Vi seu site e quero fazer uma tatuagem.", autoral:"Olá, GITANO! Vi no site o projeto autoral Nº {n} e quero tatuar.", novo:"Olá, GITANO! Nenhum autoral disponível é o meu. Quero um projeto novo, só meu."},
+    es: {geral:"¡Hola, GITANO! Vi tu sitio y quiero hacerme un tatuaje.", autoral:"¡Hola, GITANO! Vi en el sitio el diseño Nº {n} y quiero tatuármelo.", novo:"¡Hola, GITANO! Ninguno de los diseños disponibles es el mío. Quiero un proyecto nuevo, solo para mí."},
+    en: {geral:"Hi GITANO! I saw your website and I'd like to get a tattoo.", autoral:"Hi GITANO! I saw design Nº {n} on your website and I'd like to get it.", novo:"Hi GITANO! None of the available designs is mine. I'd like a new piece, just for me."}
+  };
+  const waLink = txt => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
+  const tri = (pt, es, en) => `<span class="t-pt">${pt}</span><span class="t-es">${es}</span><span class="t-en">${en}</span>`;
   // Foto do topo e retrato (quando chegarem): ex. "fotos/topo.jpg"
   const FOTO_TOPO = "fotos/topo.jpg";
   const FOTO_RETRATO = "fotos/retrato.jpg";
   // Trabalhos já executados: para adicionar, coloque a foto em fotos/trabalhos/ e uma linha aqui (a ordem é a da tela)
   const FOTOS = [
-    {src:"fotos/trabalhos/01.jpg", alt:"Tatuagem floral com rosas e folhas sombreadas na coxa"},
-    {src:"fotos/trabalhos/03.jpg", alt:"Retrato realista em preto e cinza na coxa"},
-    {src:"fotos/trabalhos/02.jpg", alt:"Rosa com folhas em traço fino e pontilhado na perna"},
-    {src:"fotos/trabalhos/04.jpg", alt:"Olho realista em preto e cinza no peito"}
+    {src:"fotos/trabalhos/01.jpg", alt:"Tatuagem floral com rosas e folhas sombreadas na coxa", alt_es:"Tatuaje floral con rosas y hojas sombreadas en el muslo", alt_en:"Floral tattoo with shaded roses and leaves on the thigh"},
+    {src:"fotos/trabalhos/03.jpg", alt:"Retrato realista em preto e cinza na coxa", alt_es:"Retrato realista en negro y gris en el muslo", alt_en:"Black and grey realistic portrait on the thigh"},
+    {src:"fotos/trabalhos/02.jpg", alt:"Rosa com folhas em traço fino e pontilhado na perna", alt_es:"Rosa con hojas en trazo fino y puntillismo en la pierna", alt_en:"Fine line and dotwork rose with leaves on the leg"},
+    {src:"fotos/trabalhos/04.jpg", alt:"Olho realista em preto e cinza no peito", alt_es:"Ojo realista en negro y gris en el pecho", alt_en:"Black and grey realistic eye on the chest"}
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const wa = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
-  document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("[data-wa]").forEach(a => { a.dataset.msg = "geral"; a.target = "_blank"; a.rel = "noopener"; });
   if (FOTO_TOPO) { const bg = document.getElementById("herobg"); bg.style.backgroundImage = `url("${FOTO_TOPO}")`; bg.style.backgroundPosition = "center 30%"; bg.innerHTML = ""; }
   if (FOTO_RETRATO) document.getElementById("retrato").innerHTML = `<img src="${esc(FOTO_RETRATO)}" alt="GITANO, tatuador" loading="lazy">`;
 
@@ -284,14 +300,12 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
     {n:"07", src:"fotos/autorais/07.jpg", pos:"center 65%", alt:"Projeto autoral simétrico com curvas e pontos nas costas"}
   ];
   document.getElementById("aut").innerHTML = AUTORAIS.map(a => {
-    const link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá, GITANO! Vi no site o projeto autoral Nº " + a.n + " e quero tatuar.");
-    return `<a href="${link}" target="_blank" rel="noopener" aria-label="Quero o projeto autoral Nº ${esc(a.n)}"><img src="${esc(a.src)}" alt="${esc(a.alt)}" loading="lazy" style="object-position:${a.pos || "center 30%"}"><span class="cap"><span class="num">Nº ${esc(a.n)}</span><span class="go">Quero este</span></span></a>`;
+    return `<a data-msg="autoral" data-n="${esc(a.n)}" target="_blank" rel="noopener" aria-label="Quero o projeto autoral Nº ${esc(a.n)}" data-es-aria-label="Quiero el diseño Nº ${esc(a.n)}" data-en-aria-label="I want design Nº ${esc(a.n)}"><img src="${esc(a.src)}" alt="${esc(a.alt)}" loading="lazy" style="object-position:${a.pos || "center 30%"}"><span class="cap"><span class="num">Nº ${esc(a.n)}</span><span class="go">${tri("Quero este","Lo quiero","I want it")}</span></span></a>`;
   }).join("") + (() => {
     // Último card: projeto novo, sob medida
-    const link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá, GITANO! Nenhum autoral disponível é o meu. Quero um projeto novo, só meu.");
     const dots = Array.from({length:48}, (_, i) => { const t = i/48*Math.PI*2, r = 40 + (i%2)*4; return `<circle cx="${(50+Math.cos(t)*r).toFixed(2)}" cy="${(50+Math.sin(t)*r).toFixed(2)}" r="${i%2 ? .8 : 1.3}" fill="#fff"/>`; }).join("");
     const arc = `<path d="M30 70 C 30 40, 70 60, 70 30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M38 74 C 40 52, 62 62, 64 40" fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".6"/>`;
-    return `<a class="novo" href="${link}" target="_blank" rel="noopener" aria-label="Pedir um projeto autoral novo"><svg viewBox="0 0 100 100" aria-hidden="true">${dots}${arc}</svg><span class="num">Nº ?</span><h3>O seu</h3><p>Nenhum desses é o seu? Eu crio um projeto do zero, só pra você.</p><span class="go">Pedir projeto</span></a>`;
+    return `<a class="novo" data-msg="novo" target="_blank" rel="noopener" aria-label="Pedir um projeto autoral novo" data-es-aria-label="Pedir un proyecto nuevo" data-en-aria-label="Ask for a new design"><svg viewBox="0 0 100 100" aria-hidden="true">${dots}${arc}</svg><span class="num">Nº ?</span><h3>${tri("O seu","El tuyo","Yours")}</h3><p>${tri("Nenhum desses é o seu? Eu crio um projeto do zero, só pra você.","¿Ninguno es el tuyo? Creo un proyecto desde cero, solo para ti.","None of these is yours? I'll create a piece from scratch, just for you.")}</p><span class="go">${tri("Pedir projeto","Pedir proyecto","Ask for one")}</span></a>`;
   })();
 
   // Faixas infinitas (autorais e já executados): andam sozinhas devagar, em loop;
@@ -346,19 +360,19 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
     fe: `<text x="100" y="146" text-anchor="middle" font-size="96">fé</text>`
   };
   const media = (f, big) => f.src
-    ? `<img src="${esc(f.src)}" alt="${esc(f.alt || "Tatuagem do GITANO")}" loading="lazy">`
+    ? `<img src="${esc(f.src)}" alt="${esc(f.alt || "Tatuagem do GITANO")}"${f.alt_es ? ` data-es-alt="${esc(f.alt_es)}" data-en-alt="${esc(f.alt_en)}"` : ""} loading="lazy">`
     : `<svg class="ph" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Imagem provisória, estilo ${esc(f.estilo)}"${big ? ' style="width:min(100%,520px);height:auto"' : ""}>${MOTIVOS[f.m] || ""}</svg>`;
 
   const mos = document.getElementById("mos");
   let lista = FOTOS, atual = 0;
-  mos.innerHTML = FOTOS.map((f, i) => `<button class="tile" data-i="${i}" aria-label="Ampliar trabalho ${i+1}">${media(f).replace(' loading="lazy"', "")}</button>`).join("");
+  mos.innerHTML = FOTOS.map((f, i) => `<button class="tile" data-i="${i}" aria-label="Ampliar trabalho ${i+1}" data-es-aria-label="Ampliar trabajo ${i+1}" data-en-aria-label="Enlarge work ${i+1}">${media(f).replace(' loading="lazy"', "")}</button>`).join("");
   fitaInfinita(mos, 5, -1, 0.35);
 
   const lb = document.getElementById("lb"), fr = document.getElementById("fr"), lbc = document.getElementById("lbc");
   function mostrar(i){
     atual = (i + lista.length) % lista.length;
     const f = lista[atual];
-    fr.innerHTML = media(f, true);
+    fr.innerHTML = media(f, true); traduzir(fr);
     lbc.textContent = (atual + 1) + " / " + lista.length;
   }
   mos.addEventListener("click", e => {
@@ -373,6 +387,34 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
   lb.addEventListener("click", e => { if (e.target === lb) fechar(); });
   lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") mostrar(atual - 1); if (e.key === "ArrowRight") mostrar(atual + 1); });
 
+  // ===== IDIOMA (PT / ES / EN) =====
+  // Textos: atributo data-es / data-en no próprio elemento. Atributos: data-es-aria-label, data-en-alt etc.
+  let idioma = "pt";
+  const ATR = ["aria-label", "alt"];
+  function traduzir(raiz){
+    raiz.querySelectorAll("[data-es]").forEach(el => {
+      if (el.dataset.pt === undefined) el.dataset.pt = el.textContent;
+      el.textContent = idioma === "pt" ? el.dataset.pt : (el.dataset[idioma] || el.dataset.pt);
+    });
+    ATR.forEach(at => raiz.querySelectorAll(`[data-es-${at}]`).forEach(el => {
+      if (!el.hasAttribute(`data-pt-${at}`)) el.setAttribute(`data-pt-${at}`, el.getAttribute(at) || "");
+      el.setAttribute(at, el.getAttribute(`data-${idioma}-${at}`) || el.getAttribute(`data-pt-${at}`));
+    }));
+    raiz.querySelectorAll("[data-msg]").forEach(a => { a.href = waLink(MSG[idioma][a.dataset.msg].replace("{n}", a.dataset.n || "")); });
+  }
+  function usarIdioma(l, salvar){
+    idioma = MSG[l] ? l : "pt";
+    document.documentElement.lang = {pt:"pt-BR", es:"es", en:"en"}[idioma];
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === idioma));
+    traduzir(document);
+    if (salvar) try { localStorage.setItem("idioma", idioma); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => usarIdioma(b.dataset.l, true)));
+  // Escolha inicial: ?lang= no link > escolha salva > idioma do celular
+  let ini = new URLSearchParams(location.search).get("lang");
+  if (!ini) try { ini = localStorage.getItem("idioma"); } catch (e) {}
+  if (!ini) { const nav = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase(); ini = /^es/.test(nav) ? "es" : /^en/.test(nav) ? "en" : "pt"; }
+  usarIdioma(ini, false);
 }
 </script>
 </body>

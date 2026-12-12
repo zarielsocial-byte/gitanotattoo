@@ -399,7 +399,7 @@ footer nav a{text-decoration:none;padding:8px 0;color:#fff}
       if (!el.hasAttribute(`data-pt-${at}`)) el.setAttribute(`data-pt-${at}`, el.getAttribute(at) || "");
       el.setAttribute(at, el.getAttribute(`data-${idioma}-${at}`) || el.getAttribute(`data-pt-${at}`));
     }));
-    raiz.querySelectorAll("[data-msg]").forEach(a => { a.href = waLink(MSG[idioma][a.dataset.msg].replace("{n}", a.dataset.n || "")); });
+    raiz.querySelectorAll("[data-msg]").forEach(a => { a.href = waLink(MSG[idioma][a.dataset.msg].replace("{n}", a.dataset.n || "") + (a.dataset.n ? "\nhttps://gitanotattoo.com.br/autoral/" + a.dataset.n : "")); });
   }
   function usarIdioma(l, salvar){
     idioma = MSG[l] ? l : "pt";
